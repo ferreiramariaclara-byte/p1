@@ -7,13 +7,13 @@ ARQUIVO_DB = "usuarios.db"
 def connect():
     conn = sqlite3.connect(ARQUIVO_DB)
     conn.execute(
-      
+       """
         CREATE TABLE IF NOT EXISTS usuarios (
             usuario TEXT PRIMARY KEY,
             salt TEXT NOT NULL,
             senha_hash TEXT NOT NULL
+        """
         )
-    )
     conn.commit()
     return conn 
  
